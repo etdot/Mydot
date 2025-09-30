@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Carrier Access Act Technical Assistance Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        #search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1001;
+            display: none;
+        }
+
+        .search-result {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-result:hover {
+            background-color: #f0f7ff;
+        }
+
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            color: #1a73e8;
+        }
+
+        .result-snippet {
+            font-size: 0.9rem;
+            color: #666;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #1a73e8;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e8f0fe;
+        }
+
+        h3 {
+            color: #0d47a1;
+            margin: 1.5rem 0 1rem;
+        }
+
+        h4 {
+            color: #1565c0;
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .example {
+            background-color: #f0f7ff;
+            border-left: 4px solid #1a73e8;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .example-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #0d47a1;
+        }
+
+        .highlight {
+            background-color: #fff8e1;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .note {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .note-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2e7d32;
+        }
+
+        .toc {
+            background-color: #e8f0fe;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+        }
+
+        .toc ul {
+            columns: 2;
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc a {
+            color: #1a73e8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #1a237e;
+            color: white;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #e3f2fd;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #3949ab;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .toc ul {
+                columns: 1;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <h1>Air Carrier Access Act (ACAA)</h1>
+                <p class="subtitle">Technical Assistance Manual - A Guide to 14 CFR Part 382</p>
+                <h1>
+           <a style="color:red" target="_blank" href="https://drive.google.com/file/d/1YB2VF6WUsUwcDY6w_W_cRTX9Z1VhyTve/view?usp=drivesdk"> View the Book</a>
+                </h1>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search the manual...">
+                <div id="search-results"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-section">
+            <h2>Introduction</h2>
+            <p>This manual is a guide to the Air Carrier Access Act (ACAA) and its implementing regulations, 14 CFR part 382 (part 382). It is designed to serve as a brief authoritative source of information about the services, facilities, and accommodations required by the ACAA and the provisions of part 382.</p>
+            <p>The primary purpose of the manual is to help employees/contractors of air carriers and employees/contractors of indirect air carriers that provide services or facilities to passengers with disabilities to assist those passengers in accordance with the law.</p>
+            
+            <div class="note">
+                <div class="note-title">Note</div>
+                <p>The manual does not expand air carriers' legal obligations or establish new requirements under the law. It contains suggested practices and procedures for carriers to use on a voluntary basis to implement part 382.</p>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#chapter1">Chapter 1: Understanding How To Use This Manual</a></li>
+                <li><a href="#chapter2">Chapter 2: Learning the Basics About the Law</a></li>
+                <li><a href="#chapter3">Chapter 3: Assisting Air Travelers With Disabilities Planning a Trip</a></li>
+                <li><a href="#chapter4">Chapter 4: Assisting Air Travelers With Disabilities at the Airport</a></li>
+                <li><a href="#chapter5">Chapter 5: Assisting Air Travelers With Disabilities Boarding, Deplaning and During the Flight</a></li>
+                <li><a href="#chapter6">Chapter 6: Assisting Air Travelers With Disabilities With Their Complaints</a></li>
+                <li><a href="#chapter7">Chapter 7: Interacting With People With Disabilities</a></li>
+                <li><a href="#appendix1">Appendix I: Tips for Air Travelers With Disabilities</a></li>
+                <li><a href="#appendix2">Appendix II: Airline Management-Related Issues</a></li>
+                <li><a href="#appendix3">Appendix III: Frequently Asked Questions</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 1 -->
+        <div class="content-section" id="chapter1">
+            <h2>Chapter 1: Understanding How To Use This Manual</h2>
+            
+            <h3>A. Introduction</h3>
+            <p>This manual is structured in the same sequence as the steps a passenger would encounter on a trip, concerning:</p>
+            <ul>
+                <li>Planning a flight</li>
+                <li>The airport experience</li>
+                <li>Enplaning, deplaning, and making connections</li>
+                <li>Services during a flight</li>
+                <li>Responding to disability-related complaints</li>
+            </ul>
+            
+            <h3>B. Background</h3>
+            <p>In 1986, Congress passed the ACAA, which prohibits discrimination by U.S. air carriers against qualified individuals with disabilities. In 1990, DOT issued part 382, the regulations defining the rights of passengers with disabilities and the obligations of U.S. air carriers under the ACAA.</p>
+            
+            <p>On April 5, 2000, the Wendell H. Ford Aviation Investment and Reform Act for the 21st Century ("AIR-21") amended the ACAA to cover foreign air carriers.</p>
+            
+            <h3>C. Keyword Definitions</h3>
+            <p>Key terms defined in this section include:</p>
+            <ul>
+                <li><span class="highlight">Air Transportation</span>: Interstate, overseas, or foreign air transportation</li>
+                <li><span class="highlight">Assistive Device</span>: Any piece of equipment that assists a passenger with a disability</li>
+                <li><span class="highlight">Carrier</span>: A U.S. citizen or foreign citizen that undertakes to engage in air transportation</li>
+                <li><span class="highlight">Complaints Resolution Official (CRO)</span>: Individual designated by each air carrier to resolve disability-related complaints</li>
+                <li><span class="highlight">Individual with a Disability</span>: Any individual with a physical or mental impairment that substantially limits one or more major life activities</li>
+                <li><span class="highlight">Service Animal</span>: Any animal individually trained or able to provide assistance to a qualified person with a disability</li>
+            </ul>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div class="content-section" id="chapter2">
+            <h2>Chapter 2: Learning the Basics About the Law Protecting Air Travelers With Disabilities</h2>
+            
+            <p>The Air Carrier Access Act (ACAA) prohibits U.S. and foreign air carriers from discriminating against air travelers with a disability on the basis of disability.</p>
+            
+            <h3>Who Must Follow Part 382?</h3>
+            <p>The following organizations and individuals must comply with part 382:</p>
+            <ul>
+                <li>Air carriers and their employees</li>
+                <li>Authorized agents of an air carrier</li>
+                <li>Organizations that have business arrangements with air carriers to provide disability-related services</li>
+                <li>Indirect air carriers and their employees</li>
+            </ul>
+            
+            <h3>Who Is Protected by Part 382?</h3>
+            <p>Part 382 protects three categories of individuals with disabilities:</p>
+            <ol>
+                <li>Individuals who have a physical or mental impairment that, on a permanent or temporary basis, substantially limits one or more major life activities</li>
+                <li>Individuals who have a record of such impairment</li>
+                <li>Individuals who are regarded as having such an impairment</li>
+            </ol>
+            
+            <div class="example">
+                <div class="example-title">Example</div>
+                <p>While on a skiing trip, Jane breaks her leg and is placed in a cast that keeps her from bending her leg and walking without crutches. Jane would be considered to have a disability covered by part 382 during her recovery period.</p>
+            </div>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div class="content-section" id="chapter3">
+            <h2>Chapter 3: Assisting Air Travelers With Disabilities Planning a Trip</h2>
+            
+            <h3>A. Advance Notice</h3>
+            <p>Carriers cannot require passengers with disabilities to provide advance notice of their intention to travel or of their disability except for specific services and equipment.</p>
+            
+            <p>Carriers may require up to 48 hours advance notice and one hour's advance check-in for:</p>
+            <ul>
+                <li>Transportation for a battery-powered wheelchair on an aircraft with fewer than 60 seats</li>
+                <li>Provision of hazardous materials packaging for batteries</li>
+                <li>Accommodations for 10 or more passengers with disabilities who travel as a group</li>
+                <li>Provision of an on-board wheelchair on aircraft without accessible lavatories</li>
+            </ul>
+            
+            <h3>B. Information About the Aircraft</h3>
+            <p>When requested, carriers should provide information about aircraft accessibility for passengers with disabilities, including:</p>
+            <ul>
+                <li>Limitations concerning accommodation of individuals with disabilities</li>
+                <li>Location of seats with movable aisle armrests</li>
+                <li>Limitations on storage facilities for mobility aids</li>
+                <li>Whether the aircraft has an accessible lavatory</li>
+            </ul>
+            
+            <h3>C. Mobility Aids and Assistive Devices</h3>
+            <p>If a carrier employee takes apart a passenger's mobility aid, another employee must reassemble it and ensure its prompt return in the same condition.</p>
+            
+            <h3>D. Service Animals</h3>
+            <p>Carriers must permit service animals to accompany passengers with disabilities in the cabin. If a service animal cannot be accommodated at the passenger's assigned seat, the carrier must offer another seat in the same class of service.</p>
+            
+            <h3>E. Accommodations for Deaf, Hard of Hearing, or Deaf-Blind Travelers</h3>
+            <p>Carriers must make available a text telephone (TTY) to permit individuals who are deaf or hard of hearing to make reservations and obtain information.</p>
+            
+            <h3>F. Communicable Diseases</h3>
+            <p>Carriers must not refuse transportation to, require a medical certificate from, or impose conditions on a passenger with a communicable disease unless the disease poses a direct threat to the health or safety of others.</p>
+            
+            <h3>G. Medical Certificates</h3>
+            <p>Carriers may require a medical certificate only in limited circumstances, such as when a passenger is traveling on a stretcher, needs medical oxygen, or has a condition that causes reasonable doubt about the passenger's ability to complete the flight safely.</p>
+            
+            <h3>H. Your Obligation to Provide Services and Equipment</h3>
+            <p>When assistance is requested or offered and accepted, carriers must provide services and equipment including personnel, wheelchairs, ramps, or mechanical lifts.</p>
+            
+            <h3>I. Safety Assistants</h3>
+            <p>Except under limited circumstances, carriers cannot require a person with a disability to be accompanied by a safety assistant.</p>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div class="content-section" id="chapter4">
+            <h2>Chapter 4: Assisting Air Travelers With Disabilities at the Airport</h2>
+            
+            <h3>A. Accessibility of Terminal Facilities and Services</h3>
+            <p>All terminal facilities and services owned, leased, or operated by a carrier at a U.S. airport must comply with the Standards for Accessible Design under the Americans with Disabilities Act.</p>
+            
+            <h3>B. Security Screening for Air Travelers With a Disability</h3>
+            <p>Carriers must undertake security screening of a passenger with a disability in the same manner as any other passenger.</p>
+            
+            <h3>C. Air Travelers With a Disability Changing Planes</h3>
+            <p>As an employee of the delivering carrier, on request, you must provide assistance to a passenger with a disability in making flight connections and providing transportation between gates.</p>
+            
+            <h3>D. Accommodations for Air Travelers Who Are Deaf, Hard of Hearing, or Deaf-Blind</h3>
+            <p>Carriers are responsible for ensuring that passengers with disabilities receive the same information in a timely manner that the carrier provides to other passengers.</p>
+            
+            <h3>E. Safety Assistant</h3>
+            <p>It is generally not appropriate to require a passenger with a disability to be accompanied by a safety assistant.</p>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div class="content-section" id="chapter5">
+            <h2>Chapter 5: Assisting Air Travelers With Disabilities Boarding, Deplaning and During the Flight</h2>
+            
+            <h3>A. Aircraft Accessibility</h3>
+            <p>Aircraft ordered after May 13, 2009, or delivered after May 13, 2010, must have specific accessibility features depending on their size.</p>
+            
+            <h3>B. Seating Assignments and Accommodations</h3>
+            <p>Carriers must not exclude a passenger with a disability from any seat except to comply with FAA safety requirements.</p>
+            
+            <h3>C. Boarding and Deplaning Assistance</h3>
+            <p>If requested, carriers must provide boarding and deplaning assistance, including services personnel and the use of wheelchairs, ramps, or mechanical lifts.</p>
+            
+            <h3>D. Stowing and Treatment of Personal Equipment</h3>
+            <p>Carriers must allow passengers with disabilities to bring their assistive devices on board and stow them in the cabin when possible.</p>
+            
+            <h3>E. Services in the Cabin</h3>
+            <p>When requested, carriers must assist passengers with disabilities in the cabin with specific tasks, but are not required to provide extensive personal assistance.</p>
+            
+            <h3>F. Safety Briefings</h3>
+            <p>Under certain circumstances, carriers must provide individual safety briefings to passengers with disabilities.</p>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div class="content-section" id="chapter6">
+            <h2>Chapter 6: Assisting Air Travelers With Disabilities With Their Complaints</h2>
+            
+            <h3>A. Complaint Procedures and Complaints Resolution Officials (CRO's)</h3>
+            <p>Carriers must establish a procedure for resolving disability-related complaints and designate one or more CROs.</p>
+            
+            <h3>B. Process to Resolve Complaints</h3>
+            <p>The ACCESS process provides a thorough method for addressing complaints:</p>
+            <ul>
+                <li><span class="highlight">A</span>sk the passenger how you may assist</li>
+                <li><span class="highlight">C</span>all a CRO if unable to resolve</li>
+                <li><span class="highlight">C</span>heck the manual and carrier policies</li>
+                <li><span class="highlight">E</span>valuate options for resolving the problem</li>
+                <li><span class="highlight">S</span>olve the problem by providing required information or action</li>
+                <li><span class="highlight">S</span>atisfy the passenger to the extent possible</li>
+            </ul>
+            
+            <h3>C. General Complaint Resolution Tips</h3>
+            <p>Personnel should work quickly to resolve complaints while maintaining flight schedules and should keep passengers informed about progress.</p>
+            
+            <h3>D. Recording, Categorizing, and Reporting Written Disability-related Complaints</h3>
+            <p>Carriers must record, categorize, and report written disability-related complaints to DOT on an annual basis.</p>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div class="content-section" id="chapter7">
+            <h2>Chapter 7: Interacting With People With Disabilities</h2>
+            
+            <p>When assisting individuals with disabilities, use language that gives an accurate, positive view of them. Focus on the person first, not the disability.</p>
+            
+            <h3>General Tips for Interacting With Individuals With Disabilities</h3>
+            <ul>
+                <li>Always ask how you can assist</li>
+                <li>Appreciate the passenger's perspective</li>
+                <li>Be yourself and self-aware</li>
+                <li>Don't assume the individual needs assistance</li>
+                <li>Focus on the person, not the disability</li>
+                <li>Keep the passenger informed</li>
+                <li>Respect personal space</li>
+                <li>Speak directly to the passenger</li>
+            </ul>
+            
+            <h3>Tips for Assisting People With Specific Disabilities</h3>
+            <p>The manual provides specific guidance for assisting people with:</p>
+            <ul>
+                <li>Visual impairments</li>
+                <li>Hearing impairments</li>
+                <li>Mobility disabilities</li>
+                <li>Speech difficulties</li>
+                <li>Disabilities that are not apparent</li>
+            </ul>
+        </div>
+
+        <!-- Appendix I -->
+        <div class="content-section" id="appendix1">
+            <h2>Appendix I: Tips for Air Travelers With Disabilities</h2>
+            
+            <p>This appendix provides tips for air travelers with disabilities to help ensure a smooth travel experience.</p>
+            
+            <h3>Ask Questions and Provide Information</h3>
+            <p>Carriers must provide information about aircraft accessibility, seating, lavatory accessibility, boarding options, and storage facilities.</p>
+            
+            <h3>Boarding Assistance</h3>
+            <p>When communicating your need for boarding assistance, be as specific as possible about the type and level of assistance you require.</p>
+            
+            <h3>Carrying Assistive Devices</h3>
+            <p>Carrying medication or other assistive devices as carry-on may be a good idea in case of flight cancellations or delays.</p>
+            
+            <h3>Complaints</h3>
+            <p>Be aware that a Complaint Resolution Official (CRO) must be made available if you ask to speak with a manager or supervisor about a disability-related complaint.</p>
+            
+            <h3>Familiarize Yourself With the Law</h3>
+            <p>Knowledge of the ACAA and part 382 will help you ask the right questions and share useful information with carriers.</p>
+        </div>
+
+        <!-- Appendix II -->
+        <div class="content-section" id="appendix2">
+            <h2>Appendix II: Airline Management-Related Issues</h2>
+            
+            <p>This appendix highlights provisions of the ACAA outlining specific responsibilities of carrier management.</p>
+            
+            <h3>Discrimination Is Prohibited</h3>
+            <p>Carriers must not discriminate against qualified individuals with disabilities by means of such disability.</p>
+            
+            <h3>Refusal of Transportation</h3>
+            <p>Carriers cannot refuse transportation to a qualified individual with a disability solely because the person's disability results in appearance or involuntary behavior that may offend, annoy, or inconvenience others.</p>
+            
+            <h3>No Charge for Accommodating Passengers With a Disability</h3>
+            <p>Carriers cannot impose charges for providing facilities, equipment, or services that are required by the ACAA.</p>
+            
+            <h3>Contractors and Travel Agents</h3>
+            <p>Carriers must receive assurances from their contractors that they will not discriminate on the basis of disability.</p>
+        </div>
+
+        <!-- Appendix III -->
+        <div class="content-section" id="appendix3">
+            <h2>Appendix III: Frequently Asked Questions</h2>
+            
+            <h3>What's the difference between the ACAA and the ADA?</h3>
+            <p>The ACAA prohibits discrimination by airlines against individuals with disabilities in commercial air transportation. The ADA prohibits discrimination in employment, public accommodations, commercial facilities, telecommunications, and transportation other than by commercial airlines.</p>
+            
+            <h3>Do the ACAA and part 382 apply to both U.S. and foreign carriers?</h3>
+            <p>When initially passed, the ACAA applied only to U.S. carriers. However, in 2000, Congress extended the ACAA to cover foreign carriers.</p>
+            
+            <h3>Are carriers allowed to charge for providing services to passengers with disabilities?</h3>
+            <p>Airlines are not allowed to charge passengers for providing services or accommodations required by part 382, but may charge for optional services.</p>
+            
+            <div class="example">
+                <div class="example-title">Example</div>
+                <p>If a carrier damages a passenger's battery-powered wheelchair, the carrier may not invoke the liability limits applicable to baggage claims. The criterion for compensation is the original purchase price of the device.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p>DOT Disability Hotline:</p>
+                <p>Voice: 1-800-778-4838</p>
+                <p>TTY: 1-800-455-9880</p>
+                <p>Hours: 7 a.m. to 11 p.m. Eastern time, seven days a week</p>
+            </div>
+            <div class="footer-section">
+                <h3>Additional Resources</h3>
+                <a href="http://airconsumer.ost.dot.gov" target="_blank">DOT Aviation Consumer Protection</a>
+                <a href="http://www.dot.gov" target="_blank">U.S. Department of Transportation</a>
+                <a href="http://www.faa.gov" target="_blank">Federal Aviation Administration</a>
+            </div>
+            <div class="footer-section">
+                <h3>About This Manual</h3>
+                <p>This manual responds to a Congressional mandate requiring DOT to create a technical assistance manual to provide guidance to individuals and entities with rights or responsibilities under the ACAA.</p>
+            </div>
+            <div class="copyright">
+                <p>U.S. Department of Transportation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const searchResults = document.getElementById('search-results');
+            
+            // Extract all text content from the page for searching
+            const contentElements = document.querySelectorAll('h2, h3, h4, p, li');
+            const searchData = [];
+            
+            contentElements.forEach(element => {
+                const text = element.textContent.trim();
+                if (text.length > 10) { // Only include substantial content
+                    // Create a unique ID for each element if it doesn't have one
+                    if (!element.id) {
+                        // Create an ID based on the text content
+                        element.id = 'content-' + Math.random().toString(36).substr(2, 9);
+                    }
+                    
+                    searchData.push({
+                        id: element.id,
+                        text: text,
+                        title: element.tagName.startsWith('H') ? text : (element.parentElement.tagName.startsWith('H') ? element.parentElement.textContent : 'Content'),
+                        element: element
+                    });
+                }
+            });
+            
+            // Search function
+            function performSearch(query) {
+                if (query.length < 2) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                const results = [];
+                const lowerQuery = query.toLowerCase();
+                
+                // Search through the content
+                for (const item of searchData) {
+                    const lowerText = item.text.toLowerCase();
+                    if (lowerText.includes(lowerQuery)) {
+                        // Calculate relevance (simple implementation)
+                        const relevance = (
+                            (item.text.toLowerCase().indexOf(lowerQuery) === 0 ? 10 : 0) + // Starts with query
+                            (item.element.tagName.startsWith('H') ? 5 : 0) + // Heading element
+                            (lowerText.split(lowerQuery).length - 1) // Number of occurrences
+                        );
+                        
+                        results.push({
+                            ...item,
+                            relevance: relevance,
+                            snippet: getSnippet(item.text, query)
+                        });
+                    }
+                }
+                
+                // Sort by relevance and limit to 5 results
+                results.sort((a, b) => b.relevance - a.relevance);
+                const topResults = results.slice(0, 5);
+                
+                // Display results
+                if (topResults.length > 0) {
+                    searchResults.innerHTML = '';
+                    topResults.forEach(result => {
+                        const resultElement = document.createElement('div');
+                        resultElement.className = 'search-result';
+                        resultElement.innerHTML = `
+                            <div class="result-title">${result.title.substring(0, 50)}${result.title.length > 50 ? '...' : ''}</div>
+                            <div class="result-snippet">${result.snippet}</div>
+                        `;
+                        resultElement.addEventListener('click', () => {
+                            // Scroll to the element
+                            result.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            
+                            // Highlight the element temporarily
+                            result.element.style.backgroundColor = '#fff8e1';
+                            setTimeout(() => {
+                                result.element.style.backgroundColor = '';
+                            }, 2000);
+                            
+                            // Close search results
+                            searchResults.style.display = 'none';
+                            searchInput.value = '';
+                        });
+                        searchResults.appendChild(resultElement);
+                    });
+                    searchResults.style.display = 'block';
+                } else {
+                    searchResults.style.display = 'none';
+                }
+            }
+            
+            // Helper function to create a snippet with highlighted query
+            function getSnippet(text, query) {
+                const index = text.toLowerCase().indexOf(query.toLowerCase());
+                if (index === -1) return text.substring(0, 100) + (text.length > 100 ? '...' : '');
+                
+                const start = Math.max(0, index - 30);
+                const end = Math.min(text.length, index + query.length + 70);
+                let snippet = text.substring(start, end);
+                
+                if (start > 0) snippet = '...' + snippet;
+                if (end < text.length) snippet = snippet + '...';
+                
+                // Highlight the query in the snippet
+                const regex = new RegExp(query, 'gi');
+                return snippet.replace(regex, match => `<span class="highlight">${match}</span>`);
+            }
+            
+            // Event listeners for search
+            searchInput.addEventListener('input', function() {
+                performSearch(this.value);
+            });
+            
+            searchInput.addEventListener('focus', function() {
+                if (this.value.length >= 2) {
+                    performSearch(this.value);
+                }
+            });
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!searchInput.contains(event.target) && !searchResults.contains(event.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // Keyboard navigation for search results
+            searchInput.addEventListener('keydown', function(event) {
+                if (event.key === 'ArrowDown' && searchResults.style.display === 'block') {
+                    event.preventDefault();
+                    const firstResult = searchResults.querySelector('.search-result');
+                    if (firstResult) firstResult.focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
